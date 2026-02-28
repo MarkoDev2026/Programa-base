@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>BioHacker - Registro</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6; display: flex; justify-content: center; padding-top: 50px; }
+        .tarjeta { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); width: 350px; }
+        h2 { color: #1e1b4b; text-align: center; margin-bottom: 20px; }
+        label { font-weight: bold; color: #374151; font-size: 14px; display: block; margin-bottom: 5px; }
+        input { width: 100%; padding: 10px; margin-bottom: 20px; border: 1px solid #d1d5db; border-radius: 8px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: #4f46e5; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        button:hover { background-color: #4338ca; }
+    </style>
+</head>
+<body>
+
+    <div class="tarjeta">
+        <h2>Registro de Bienestar</h2>
+        <!-- Aquí le decimos al HTML a dónde mandar los datos (a tu Python local) -->
+        <form action="http://localhost:5000/guardar" method="POST">
+            
+            <label>Fecha:</label>
+            <input type="date" name="fecha" required>
+
+            <label>Horas de Sueño:</label>
+            <input type="number" step="0.1" name="horas_sueno" placeholder="Ej. 7.5" required>
+
+            <label>Nivel de Estrés (1-10):</label>
+            <input type="number" name="nivel_estres" min="1" max="10" placeholder="1 = Relajado, 10 = Estresado" required>
+
+            <button type="submit">Guardar en Base de Datos</button>
+        </form>
+    </div>
+
+</body>
+</html>
